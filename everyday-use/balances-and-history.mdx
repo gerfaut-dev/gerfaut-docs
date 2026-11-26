@@ -38,14 +38,14 @@ A note replaces the amber line when the figure is not current:
 
 ## Sync a wallet
 
-Gerfaut syncs your wallets when it opens. With [notifications](/settings/notifications#check-when-notifications-arrive) on, it also syncs a wallet when Live hears a transaction on it, or at each background check on Android while Live is off.
+Gerfaut syncs your wallets when it opens, then every 10 minutes while it stays open on screen. With [notifications](/settings/notifications#check-when-notifications-arrive) on, it also syncs a wallet when Live hears a transaction on it, or at each background check on Android while Live is off.
 
 <Tabs>
   <Tab title="Android">
-    Pull the home screen down, or select the sync button in the app bar. The line on the wallet page then reads `Synced 2 min ago · mempool.space`, or starts with `Sync failed`, with the reason below.
+    Pull the home screen down, or select the sync button in the app bar. The line above your wallets then reads `Synced 2 min ago · mempool.space`. It turns amber when the last sync is more than 30 minutes old, and starts with `Sync failed` when a sync fails. The wallet page has the same line, with the reason of a failure below.
   </Tab>
   <Tab title="Desktop">
-    Select **Sync all** at the bottom of the sidebar to sync every wallet of the network now. The line under the title of Transactions and UTXOs then reads `Synced 2 min ago · mempool.space`, or starts with `Sync failed`. Point at a failure to read its reason, or see `Last sync` on the Overview.
+    Select **Sync all** at the bottom of the sidebar to sync every wallet of the network now. The line under it then reads `Synced 2 min ago`, on every page. It turns amber when the last sync is more than 30 minutes old, and reads `Sync failed` when a sync fails. The line under the title of Transactions and UTXOs says the same for the open wallet, with its backend. Point at a failure there to read its reason, or see `Last sync` on the Overview.
   </Tab>
 </Tabs>
 
