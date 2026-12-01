@@ -6,7 +6,7 @@ description: "Get notified when a transaction reaches the mempool and when it co
 Gerfaut posts each notification from your device, for the wallets of the network selected in **Settings** > **Network**.
 
 <Warning>
-While Live runs, your backend's operator sees your addresses, how long Gerfaut stays connected and each IP address it connects from. With the `Automatic` server, that is Blockstream on mainnet and mempool.space on signet and testnet4, unless their Electrum servers fail and Live moves to the next public server. Point Gerfaut at [your own node](/settings/backends-and-your-own-node) to keep all of it to yourself.
+While Live runs, your backend's operator sees your addresses, how long Gerfaut stays connected and each IP address it connects from. With the `Automatic` server, that is Blockstream on mainnet and mempool.space on signet and testnet4, unless their Electrum servers fail and Live moves to the next public server. [Through Tor](/settings/backends-and-your-own-node#reach-the-public-servers-through-tor) hides your IP address from them. Point Gerfaut at [your own node](/settings/backends-and-your-own-node) to keep all of it to yourself.
 </Warning>
 
 ## Turn on notifications
@@ -203,7 +203,7 @@ Live keeps running when you leave Gerfaut, swipe it away from the recent apps or
 - **Stop:** Select **Stop** on the permanent notification to turn Live off. `Check for transactions` goes back to `Every 15 min`.
 - **Force stop:** Force-stopping Gerfaut in the Android settings ends Live until you open Gerfaut again.
 - **No wallet:** When you remove the last wallet of the selected network, Live stops with its permanent notification. Live starts again when you add a wallet.
-- **Tor:** With a `.onion` backend and the built-in Tor, the Tor client stays active for as long as Live runs, which costs battery.
+- **Tor:** With a `.onion` backend or `Through Tor`, and the built-in Tor, the Tor client stays active for as long as Live runs, which costs battery.
 - **Disguise:** Turning on the [calculator disguise](/settings/app-lock#disguise-the-app-as-a-calculator-on-android) stops Live. Select `Live` again once you [turn the disguise off](/settings/app-lock#turn-off-the-disguise).
 - **`Stopped by Android. Tap to restart.`:** Select the line to start Live again.
 - **`Battery: restricted`:** Select **Fix** to ask Android for the battery exemption again.
@@ -255,7 +255,7 @@ With `Show wallet and amount` on, anyone who sees your phone's lock screen can r
 
 The `Bitcoin price` widget says when Gerfaut fetched the price, such as `as of 09:41`. A price from an earlier day shows its date too, such as `as of Oct 03, 09:41`, or `as of Oct 03` when the widget is too narrow for the time.
 
-With CoinGecko as the price source, the widget also reads `Powered by CoinGecko`. With a `.onion` backend, it [never starts Tor](/settings/tor#route-other-requests-through-tor) for the price alone.
+With CoinGecko as the price source, the widget also reads `Powered by CoinGecko`. With a backend that goes through Tor, it [never starts Tor](/settings/tor#route-other-requests-through-tor) for the price alone.
 
 The `Balance` widget shows `•••••` until you select the `Show balances on widgets` switch in the `Widgets` card of **Settings** > **Notifications**, and while you [hide amounts](/everyday-use/balances-and-history#hide-every-amount) in Gerfaut. While an [app lock](/settings/app-lock) is set, it shows no wallet name and no amount. Gerfaut greys out the switch until you remove the lock.
 
