@@ -57,10 +57,10 @@ A sync also finds a payment to an address Gerfaut never showed, up to the gap li
 
 <Tabs>
   <Tab title="Android">
-    Select the `Transactions` tab of the wallet page. A clock marks a pending transaction, and a check mark a transaction in a block.
+    Select the `Transactions` tab of the wallet page. A clock marks a pending transaction, a filling circle its first five confirmations, and a check mark six or more.
 
     <Frame caption="The wallet page keeps the balance on top and the full history right under it.">
-      <img src="/images/android/wallet.webp" alt="A wallet page on Android with the total balance, the Transactions and UTXOs tabs with their counts, the transaction rows and the Receive button." width="360" />
+      <img src="/images/android/wallet.webp" alt="A wallet page on Android with the total balance, the Transactions and UTXOs tabs with their counts, the transaction rows with their direction, check mark, date and amount, and the Receive button." width="360" />
     </Frame>
   </Tab>
   <Tab title="Desktop">
@@ -68,10 +68,10 @@ A sync also finds a payment to an address Gerfaut never showed, up to the gap li
 
     - **`Pending`:** The transaction is not in a block yet.
     - **`1 conf` to `5 conf`:** The number of confirmations so far.
-    - **`Confirmed`:** Six confirmations or more.
+    - **Check mark:** Six confirmations or more.
 
-    <Frame caption="Every transaction of the wallet is listed with its direction, date, status and amount.">
-      <img src="/images/desktop/transactions.webp" alt="The Transactions page on desktop, counting 301 transactions, each row with a direction, a date, a Confirmed pill and the amount in BTC." />
+    <Frame caption="Every transaction of the wallet is listed with its status, direction, date and amount.">
+      <img src="/images/desktop/transactions.webp" alt="The Transactions page on desktop, counting 45 transactions: each row has a check mark in the Status column, then Received or Sent, the date and the amount in BTC." />
     </Frame>
   </Tab>
 </Tabs>
