@@ -41,3 +41,4 @@ Deployment goes through the Mintlify GitHub App. Once the app is connected to th
 ## License
 
 The text of this documentation is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International](LICENSE) license (CC BY-SA 4.0). The Gerfaut name and logo are not covered by it.
+
