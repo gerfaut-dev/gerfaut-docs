@@ -64,7 +64,7 @@ Replay the tour from **Settings** > **About** > **Show the welcome tour**.
 Gerfaut asks gerfaut-wallet.com for the latest version at most once a day while it is unlocked, starting a day after you first open it. It tells you once about each new version, and never about a pre-release.
 
 <Warning>
-The check reaches gerfaut-wallet.com from your IP address and carries no wallet data. With a `.onion` backend, it goes [through Tor](/settings/tor#route-other-requests-through-tor) instead, and waits for Tor rather than start it.
+The check reaches gerfaut-wallet.com from your IP address and carries no wallet data. As soon as one of your backends goes through Tor, a `.onion` address or the public servers through Tor, it goes [through Tor](/settings/tor#route-other-requests-through-tor) instead. The daily check waits for Tor rather than start it.
 </Warning>
 
 <Steps>

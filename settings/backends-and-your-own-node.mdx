@@ -43,7 +43,7 @@ With `Automatic`, Gerfaut asks these servers:
 | `Signet` | mempool.space, then blockstream.info, then mempool.emzy.de | mempool.space's Electrum server |
 | `Testnet 4` | mempool.space, then mempool.emzy.de | mempool.space's Electrum server |
 
-When a later version no longer offers the server you selected, Gerfaut goes back to the `Automatic` order and says so on the backend card, naming that server, until you select another one.
+When a later version no longer offers the server you selected, Gerfaut goes back to the `Automatic` order and says so in a note under the backend card, naming that server, until you select another one.
 
 Gerfaut moves to the next server only when one fails. The next sync starts with the server that answered.
 
@@ -182,11 +182,13 @@ The backend stays saved either way, so you can save a node that is still off and
     - **Tor is not available:** Check [Tor](/settings/tor), then select **Test again**.
     - **This port does not use TLS:** Turn `TLS` off, or use the TLS port of the server, often `50002`.
     - **This port expects TLS:** Turn `TLS` on.
-    - **The certificate is not accepted:** Select **Save backend** again to review it. See [Certificates](/settings/certificates).
-    - **Not an Electrum server:** Something else answers on that port. Electrum often uses `50001`, or `50002` with TLS.
-    - **Not an Esplora API:** Check the URL, path included. It often ends in `/api`.
-    - **Another network:** The server follows another chain than the one you picked, such as testnet4 for signet. Enter the port your node serves for this network.
-    - **The chain does not hold up:** The server claims blocks no chain has. Use another server.
+    - **This address does not use HTTPS** or **This address expects HTTPS:** For an Esplora URL, start it with `http://` or `https://` to match the server.
+    - **The server's certificate is not accepted:** Select **Save backend** again to review it. See [Certificates](/settings/certificates).
+    - **No public authority vouches for this server's certificate:** An Esplora URL over HTTPS needs a certificate a public authority signed. Use one, or reach the server through Tor.
+    - **Something answers on this port, but not an Electrum server:** Check the port. Electrum often uses `50001`, or `50002` with TLS.
+    - **Something answers at this address, but not an Esplora API:** Check the URL, path included. It often ends in `/api`.
+    - **This server follows Testnet 4, not Signet,** or another pair of networks: The server follows another chain than the one you picked. Enter the address or port your node serves for this network.
+    - **The server's chain does not hold up:** The server claims blocks no chain has. Use another server.
 
     For one of the public servers, the advice changes, since you do not run it. Check your internet connection, or choose another public server in the `Server` list. When the answer is unexpected or the certificate is not accepted, a captive portal, firewall or proxy on your network may be answering in its place: try another network.
   </Accordion>

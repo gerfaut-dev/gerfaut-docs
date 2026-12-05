@@ -40,7 +40,7 @@ Short answers, each with the page that goes further.
 
     The source is mempool.space by default. With `Automatic`, it is one of the public servers Gerfaut syncs with on mainnet. CoinGecko is the source once you select it, or once you select one of the 23 currencies only CoinGecko quotes.
 
-    With a `.onion` backend, every price request goes [through Tor](/settings/tor#route-other-requests-through-tor), and neither source sees your IP address. The widget then fetches the price only through a Tor that already runs, and otherwise keeps the last price.
+    As soon as one of your backends goes through Tor, every price request goes [through Tor](/settings/tor#route-other-requests-through-tor), and neither source sees your IP address. The widget then fetches the price only through a Tor that already runs, and otherwise keeps the last price.
 
     The fiat value is off by default. See [Units and fiat](/settings/units-and-fiat#show-the-fiat-value).
   </Accordion>
