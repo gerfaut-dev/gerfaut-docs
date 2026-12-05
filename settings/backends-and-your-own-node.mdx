@@ -85,7 +85,9 @@ With Live on, the first sync after Gerfaut opens waits up to 20 seconds for Live
     Gerfaut checks each confirmation a server reports against its block, so a server cannot make up a confirmation for free. The transaction must be in that block. On mainnet, the block header must also carry the work the network asked for at that height.
 
     - **Electrum:** A confirmation in an older block, covered by the checkpoints built into Gerfaut, must also link block by block to the next checkpoint. No amount of work can forge it.
-    - **Esplora:** A confirmation rests on the work of its block alone. A confirmation in a block from the early years of bitcoin, when blocks took little work, costs a server little to forge.
+    - **Esplora:** Only a confirmation in one of the first five years of the chain must link to a checkpoint that way. A later one rests on the work of its block, and a block from the years just after, when blocks took little work, costs a server little to forge.
+    - **Height:** Work proves that a block was mined, not where it sits. On mainnet, the coinbase of a block proves its height, for the latest block of every server and for each confirmation that no checkpoint covers.
+    - **Repair:** The next server whose latest block is recent repairs a wallet that a server fooled with heights that were too high. A server far behind, with an old latest block, is refused and changes nothing in the wallet.
     - **Signet and testnet4:** Their blocks take too little work to prove anything, so Gerfaut checks only the easiest target of the network.
 
     When a proof does not hold, Gerfaut drops that server's answer and asks the next server. If no other server answers, the sync fails with a reason that mentions a `false proof of a confirmation`, which means that server lies or is broken. Try again later, or connect [your own node](#connect-your-own-electrum-server).
@@ -134,6 +136,10 @@ With `Through Tor` on, Gerfaut asks these servers:
 
 ## Connect your own Esplora
 
+<Warning>
+An Esplora URL that starts with `http://` travels in the clear: anything on the path between your device and the server reads the addresses you watch. Use `https://`, or a `.onion` address, which Tor already encrypts.
+</Warning>
+
 <Steps>
   <Step title="Select My own Esplora">
     The `Server URL` field appears, for an address such as `https://node.example.org:3002/api`.
@@ -159,6 +165,9 @@ Leave `TLS` on. Without it, anyone on the path between your device and the serve
   <Step title="Enter the host and the port">
     Enter the `Host`, such as `node.example.org` or a `.onion` address reached [through Tor](/settings/tor), and the `Port`, `50002` by default. **Scan** reads the QR code your node shows for its Electrum app and fills both.
   </Step>
+  <Step title="Check the TLS switch">
+    As you type, port `50001` turns `TLS` off and port `50002` turns it on, until you set it yourself. A `.onion` host on any other port turns it off, since Tor already encrypts the connection. A line under the form says why it moved, and a server you saved or scanned keeps its own setting.
+  </Step>
   <Step title="Select Save backend">
     If the server answers and signs its own certificate, Gerfaut shows the certificate before it saves anything. See [Certificates](/settings/certificates). Once saved, Gerfaut [tests the connection](#read-the-connection-test).
   </Step>
@@ -183,7 +192,7 @@ The backend stays saved either way, so you can save a node that is still off and
     - **This port does not use TLS:** Turn `TLS` off, or use the TLS port of the server, often `50002`.
     - **This port expects TLS:** Turn `TLS` on.
     - **This address does not use HTTPS** or **This address expects HTTPS:** For an Esplora URL, start it with `http://` or `https://` to match the server.
-    - **The server's certificate is not accepted:** Select **Save backend** again to review it. See [Certificates](/settings/certificates).
+    - **The server's certificate is not accepted:** Select **Save backend** again to review it. `Why it is asked` says why, such as `expired` or `issued for a different host name`. See [Certificates](/settings/certificates).
     - **No public authority vouches for this server's certificate:** An Esplora URL over HTTPS needs a certificate a public authority signed. Use one, or reach the server through Tor.
     - **Something answers on this port, but not an Electrum server:** Check the port. Electrum often uses `50001`, or `50002` with TLS.
     - **Something answers at this address, but not an Esplora API:** Check the URL, path included. It often ends in `/api`.

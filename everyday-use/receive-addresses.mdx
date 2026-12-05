@@ -41,7 +41,9 @@ Verify the address on your signing device before you share it. A compromised pho
 
 ## Skip to another address
 
-Select **Next address** to skip ahead one unused address at a time, and **First unused** to come back. Skipping marks nothing as used. An address counts as used once a transaction pays it, even before it confirms.
+Select **Next address** to skip ahead one unused address at a time, and **First unused** to come back. An address counts as used once a transaction pays it, even before it confirms.
+
+Every address the page shows counts as shown, **Next address** included, and the next sync watches it. See [Avoid an address shown before](#avoid-an-address-shown-before).
 
 <Note>
 Past the gap limit, other wallet software may not see coins sent to that address. The gap limit is 20 by default. Change it in **Settings** > **Wallets**.
@@ -59,6 +61,14 @@ Past the gap limit, other wallet software may not see coins sent to that address
     </Frame>
   </Tab>
 </Tabs>
+
+## Avoid an address shown before
+
+The page opens on the first address no transaction has reached. When Gerfaut may have shown it before, a note under it reads `This address may have been shown before. Make sure it was not already used or given to someone.`
+
+That happens when Gerfaut showed the address from any button of the page, even before a restart, or when an address after it received a payment. Select **New address** to go to the first address Gerfaut has never shown.
+
+**New address** only shows with the note. When Gerfaut showed every address within 200 of the first unused one, it says so under the buttons. Use one of them, or wait for a payment to free the next ones.
 
 ## Audit the revealed addresses
 

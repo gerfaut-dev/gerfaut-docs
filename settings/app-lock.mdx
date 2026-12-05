@@ -54,9 +54,13 @@ In **Settings** > **Security**, select a value under `Lock when away`: `Immediat
 <Tabs>
   <Tab title="Android">
     Gerfaut counts from the moment it leaves the screen. Unless you pick another value, it locks after `1 min`. On Android, turning off the screen locks Gerfaut at once, whatever the value.
+
+    With the [calculator disguise](#disguise-the-app-as-a-calculator-on-android) on, Gerfaut also locks at every trip away, whatever the value.
   </Tab>
   <Tab title="Desktop">
     Gerfaut counts from your last key or click in its window, or your last mouse move or scroll over it while it has the focus. Unless you pick another value, it locks after `5 min`. With `Immediately`, Gerfaut locks as soon as you switch to another window, or after one minute without use while it stays in front.
+
+    A file dialog that Gerfaut opens, or the QR scanner while its camera is on, does not count as time away, `Immediately` included. That holds for up to ten minutes.
   </Tab>
 </Tabs>
 
@@ -124,7 +128,7 @@ In **Settings** > **Notifications**, `New transactions` shows off and every noti
 
 ## Turn off the disguise
 
-Select the `Disguise the app` switch again, or turn the app lock off. Gerfaut closes and opens again under its own name and icon. It does not restore Live or the widgets on its own:
+Select the `Disguise the app` switch again, or turn the app lock off. Gerfaut closes and opens again under its own name and icon, on the lock screen when an app lock is still set. It does not restore Live or the widgets on its own:
 
 - **Live:** If you used [Live](/settings/notifications#turn-on-notifications), select `Live` again under `Check for transactions` in **Settings** > **Notifications**.
 - **Widgets:** The disguise removed them from your home screen. [Add each one again](/settings/notifications#put-a-widget-on-your-android-home-screen).
